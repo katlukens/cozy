@@ -11,5 +11,5 @@ function log(fmt, ...)
       out=out..c
     end
   end
-  printh(out)
+  printh(time() .. " " .. out)
 end
