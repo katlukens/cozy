@@ -16,8 +16,14 @@ function new_inventory()
     {
       action  = "plant",
       checker = is_being_planted, 
-      doer    = plant_square,
-      spr     = spr_seed_bag,
+      doer    = function(square) plant_square(square, "turnip") end,
+      spr     = spr_t_seed_bag,
+    },
+    {
+      action = "plant",
+      checker = is_being_planted,
+      doer = function(square) plant_square(square, "carrot") end,
+      spr = spr_c_seed_bag,
     },
     {
       action  = "harvest",
@@ -59,6 +65,7 @@ end
 
 --draw
 
-function draw_turnip_count()
+function draw_harvest_count()
   print("turnips: "..model.inventory.crops.turnips, 80, 111, 0)
+  print("carrots: "..model.inventory.crops.carrots, 80, 118, 0)
 end

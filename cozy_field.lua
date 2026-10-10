@@ -21,8 +21,29 @@ function new_square()
       square.spr_soil = spr_soil_wet
       square.dry_time = time() + rnd(wet_duration_s)
     end
-    square.spr_plant = spr_blank
+    square.plant_type = nil
+    square.plant_stage = 0
     return square
+end
+
+function get_plant_spr(plant_type)
+  local plants = {
+    turnip = {
+      spr_turnip_seed,
+      spr_turnip_1,
+      spr_turnip_2,
+      spr_turnip_3,
+      spr_turnip_mature,
+    },
+    carrot = {
+      spr_carrot_seed,
+      spr_carrot_1,
+      spr_carrot_2,
+      spr_carrot_3,
+      spr_carrot_mature,
+    },
+  }
+  return plants[plant_type]
 end
 
 
@@ -56,15 +77,16 @@ function is_wet(square)
 end
 
 function is_empty(square)
-  return square.spr_plant == spr_blank
+  return square.plant_type == nil
 end
 
 function is_planted(square)
-  return (square.spr_plant >= spr_plant_seed) and (square.spr_plant <= spr_plant_mature)
+  return square.plant_type ~= nil
 end
 
 function is_mature(square)
-  return square.spr_plant == spr_plant_mature
+  return is_planted(square) and
+    square.plant_stage >= #get_plant_spr(square.plant_type)
 end
 
 function should_grow(square)
@@ -87,8 +109,9 @@ is_being_planted = function(square)
   return is_empty(square)
 end
 
-plant_square = function(square)
-  square.spr_plant = spr_plant_seed
+plant_square = function(square, plant_type)
+  square.plant_type = plant_type
+  square.plant_stage = 1
   square.last_grown = time()
 end
 
@@ -97,9 +120,10 @@ is_being_harvested = function(square)
 end
 
 harvest_square = function(square)
-  model.inventory.crops.turnips = model.inventory.crops.turnips + 1
-  square.spr_plant = spr_blank
-  log("total turnips: %",  model.inventory.crops.turnips)
+  model.inventory.crops[square.plant_type .. "s"] = 
+  model.inventory.crops[square.plant_type .. "s"] + 1
+  square.plant_type = nil
+  log("total harvest: %",  model.inventory.crops[square.plant_type])
 end
 
 
@@ -125,7 +149,7 @@ function grow_plants()
     for j = 1, field_size_y do
       local square = model.field[i][j]
       if should_grow(square) then
-        square.spr_plant = square.spr_plant + 1
+        square.plant_stage = square.plant_stage + 1
         square.last_grown = time()
       end
     end
@@ -143,7 +167,9 @@ function draw_field(x, y)
       local sx = (i * (8 + x))
       local sy = (j * (8 + y))
       spr(square.spr_soil, sx, sy)
-      spr(square.spr_plant, sx, sy)
+      if square.plant_type then
+        spr(get_plant_spr(square.plant_type)[square.plant_stage], sx, sy)
+      end
     end
   end
 end
