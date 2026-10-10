@@ -20,10 +20,10 @@ function new_inventory()
       spr     = spr_t_seed_bag,
     },
     {
-      action = "plant",
+      action  = "plant",
       checker = is_being_planted,
-      doer = function(square) plant_square(square, "carrot") end,
-      spr = spr_c_seed_bag,
+      doer    = function(square) plant_square(square, "carrot") end,
+      spr     = spr_c_seed_bag,
     },
     {
       action  = "harvest",

@@ -122,8 +122,8 @@ end
 harvest_square = function(square)
   model.inventory.crops[square.plant_type .. "s"] = 
   model.inventory.crops[square.plant_type .. "s"] + 1
+  log("total harvest: %", model.inventory.crops[square.plant_type .. "s"])
   square.plant_type = nil
-  log("total harvest: %",  model.inventory.crops[square.plant_type])
 end
 
 
