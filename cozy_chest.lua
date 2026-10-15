@@ -36,7 +36,14 @@ function new_inventory()
   return inventory
 end
 
-
+function new_chest(x, y)
+  local chest = {}
+  chest.x = x
+  chest.y = y
+  chest.open = false
+  chest.spr = spr_chest
+  return chest
+end
 
 --update
 
@@ -49,7 +56,7 @@ end
 function use_tool()
   if btn(btn_x) then
     local tool = model.inventory.tools[model.inventory.selected]
-    local tx = model.player.x
+    local tx
     if model.player.flip then
       tx = model.player.x + 14
     else
@@ -66,6 +73,10 @@ end
 --draw
 
 function draw_harvest_count()
-  print("turnips: "..model.inventory.crops.turnips, 80, 111, 0)
-  print("carrots: "..model.inventory.crops.carrots, 80, 118, 0)
+  print("turnips: " .. model.inventory.crops.turnips, 80, 111, 0)
+  print("carrots: " .. model.inventory.crops.carrots, 80, 118, 0)
+end
+
+function draw_chest()
+  spr(model.chest.spr, model.chest.x, model.chest.y)
 end
